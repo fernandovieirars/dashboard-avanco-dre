@@ -168,19 +168,17 @@ echo   %NOME%
 if exist "%DESTINO%\.git" (
     echo     Ja existe - atualizando...
     pushd "%DESTINO%"
-    git pull >nul 2>&1
-    if errorlevel 1 (
-        echo     [AVISO] Nao foi possivel atualizar ^(ha alteracoes locais?^)
-    ) else (
-        echo     [OK] Atualizado
-    )
+    git pull 2>&1 | more
     popd
     set /a OK+=1
 ) else (
     echo     Clonando...
-    git clone "%URL%" "%DESTINO%" >nul 2>&1
+    echo.
+    git clone "%URL%" "%DESTINO%"
     if errorlevel 1 (
-        echo     [ERRO] Falha ao clonar - verifique acesso ao repositorio
+        echo.
+        echo     [ERRO] Falha ao clonar %NOME%
+        echo     Leia a mensagem do git logo acima - ela diz o motivo.
         set /a ERRO+=1
     ) else (
         echo     [OK] Clonado
